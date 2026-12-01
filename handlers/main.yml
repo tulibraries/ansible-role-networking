@@ -7,5 +7,5 @@
     state: restarted
   become: true
   when:
-    - ansible_service_mgr == "systemd"
-    - ansible_virtualization_type != "docker"
+    - ansible_facts["service_mgr"] == "systemd"
+    - ansible_facts["virtualization_type"] != "docker"
